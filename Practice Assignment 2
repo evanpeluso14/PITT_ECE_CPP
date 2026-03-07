@@ -1,0 +1,64 @@
+//Evan Peluso
+//C++ Practice Assignment 2
+
+#include <iostream>
+#include <string>
+
+int main() {
+
+    //Declare string values using string library and std namespace.
+    std::string P1 = "P1: Pigs can fly.";
+    std::string P2 = "P2: Earth is flat.";
+    std::string P3 = "P3: The moon is cheese.";
+
+    //Declare boolean values for propositional statements with default value of false
+    bool truthP1 = false;
+    bool truthP2 = false;
+    bool truthP3 = false;
+
+    //Print opening statement to standard output.
+    std::cout << "ECE 0301 Propositional Logic Example\n" << std::endl;
+    
+    //Print all propositions to standard output.
+    std::cout << P1 << std::endl << P2 << std::endl << P3 << std::endl;
+
+    //Prompts user to input truth value for PX, reads with std::cin to value PX.
+    std::cout << "Enter P1 truth value: ";
+    std::cin >> truthP1;
+    std::cout << "Enter P2 truth value: ";
+    std::cin >> truthP2;
+    std::cout << "Enter P3 truth value: ";
+    std::cin >> truthP3;
+
+    //Declare truth values and calculate them based on the user inputs.
+    //P4: Pigs can fly, Earth is not flat, and the moon is cheese.
+    //P5: Pigs cannot fly, or Earth is flat, or the moon is cheese.
+    //P6: One of the elementary propositions {P1, P2, P3} is true, and the other two are false.
+    //P7: None of the elementary propositions {P1, P2, P3} are true.
+    //P8: A majority of the elementary propositions {P1, P2, P3} are true.
+    //P9: Pigs cannot fly, and either Earth is flat or the moon is cheese, but not both.
+    bool truthP4 = truthP1 && truthP2 && truthP3;
+    bool truthP5 = !truthP1 || truthP2 || truthP3;
+    bool truthP6 = (truthP1 + truthP2 + truthP3) == 1;
+    bool truthP7 = (truthP1 + truthP2 + truthP3) == 0;
+    bool truthP8 = (truthP1 + truthP2 + truthP3) == 2 || (truthP1 + truthP2 + truthP3) == 3;
+    bool truthP9 = (!truthP1) && (truthP2 ^ truthP3);
+
+    //boolalpha flag makes it such that a 0/1 int input is changed to its corresponding false/true boolean value on output.
+    std::cout << "You entered: P1 = " << std::boolalpha << truthP1 << ", P2 = " << truthP2 << ", P3 = " << truthP3 << "." << std::endl;
+
+    //Truth table, formatted here as it is displayed in the output.
+    std::cout << "Truth table" << std::endl;
+    std::cout << "Proposition\tTruth Value" << std::endl;
+    std::cout << "-----------\t-----------" << std::endl;
+    std::cout << "P1\t\t" << truthP1 << std::endl;
+    std::cout << "P2\t\t" << truthP2 << std::endl;
+    std::cout << "P3\t\t" << truthP3 << std::endl;
+    std::cout << "P4\t\t" << truthP4 << std::endl;
+    std::cout << "P5\t\t" << truthP5 << std::endl;
+    std::cout << "P6\t\t" << truthP6 << std::endl;
+    std::cout << "P7\t\t" << truthP7 << std::endl;
+    std::cout << "P8\t\t" << truthP8 << std::endl;
+    std::cout << "P9\t\t" << truthP9 << std::endl;
+    return 0;
+}
