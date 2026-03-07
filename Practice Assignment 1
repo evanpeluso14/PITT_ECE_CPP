@@ -1,0 +1,67 @@
+//Evan Peluso
+//C++ Practice Assignment 1
+
+#include <iostream>
+#include <cmath>
+
+//Basic main function returning int
+int main() {
+
+    //Uses iostream library to print to standard output
+    std::cout << "ECE 0301 DC Resistive Circuit Simulation" << std::endl;
+    std::cout << "Modeled after www.falstad.com/circuit/" << std::endl;
+    std::cout << "Circuits -> Basics -> Ohm’s Law" << std::endl;
+
+    //Declaration of basic variables
+    double Vs = 5;
+    double R1 = 100;
+    double R2 = 1000;
+
+    //Prints variables to standard output
+    std::cout << "Vs = [" << Vs << "] Volts" << std::endl;
+    std::cout << "R1 = [" << R1 << "] Ohms" << std::endl;
+    std::cout << "R2 = [" << R2 << "] Ohms" << std::endl;
+
+    //Calculates currents across resistors 1 and 2
+    double I1 = Vs / R1;
+    double I2 = Vs / R2;
+
+    //Calculates power across resistors 1 and 2
+    double P1 = I1 * I1 * R1;
+    double P2 = I2 * I2 * R2;
+
+    //Calculates net power from voltage source for energy calculation
+    double netPower = P1 + P2;
+
+    //Calculates energy for one second, hour, day, and year, respectively
+    double energySecond = netPower;
+    double energyHour = netPower * 3600;
+    double energyDay = netPower * 86400;
+    double energyYear = netPower * 31536000;
+
+    //Prints power and current values to standard output
+    std::cout << "I1 = [" << I1 << "] Amperes" << std::endl;
+    std::cout << "P1 = [" << P1 << "] Watts" << std::endl;
+    std::cout << "I2 = [" << I2 << "] Amperes" << std::endl;
+    std::cout << "P2 = [" << P2 << "] Watts" << std::endl;
+
+    //Prints energy supply for each respective time value
+    std::cout << "Energy supplied in one second = [" << energySecond << "] Joules" << std::endl;
+    std::cout << "Energy supplied in one hour = [" << energyHour << "] Joules" << std::endl;
+    std::cout << "Energy supplied in one day = [" << energyDay << "] Joules" << std::endl;
+    std::cout << "Energy supplied in one year = [" << energyYear << "] Joules" << std::endl;
+
+    //Calculates energy cost per time scale
+    double secondCost = energySecond / 3600000 * 0.1;
+    double hourCost = energyHour / 3600000 * 0.1;
+    double dayCost = energyDay / 3600000 * 0.1;
+    double yearCost = energyYear / 3600000 * 0.1;
+
+    //Prints energy cost for each respective time value
+    std::cout << "Cost of supplying energy for one second at $0.10/kWh = $[" << secondCost << "]" << std::endl;
+    std::cout << "Cost of supplying energy for one hour at $0.10/kWh = $[" << hourCost << "]" << std::endl;
+    std::cout << "Cost of supplying energy for one day at $0.10/kWh = $[" << dayCost << "]" << std::endl;
+    std::cout << "Cost of supplying energy for one year at $0.10/kWh = $[" << yearCost << "]" << std::endl;
+
+    return 0;
+}
